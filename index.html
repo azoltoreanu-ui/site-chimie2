@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chimia în Agricultură | De la sol la recoltă – Proiect complet</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- KaTeX for formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F5F4EA;
+      background-image: radial-gradient(circle at 15% 30%, rgba(170, 200, 120, 0.08) 0%, rgba(230, 240, 200, 0.05) 90%);
+      color: #1A2E22;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* card styling */
+    .section-card {
+      background: rgba(255, 255, 250, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.03);
+      padding: 2rem 2.2rem;
+      margin-bottom: 2rem;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      border: 1px solid #E9E5D4;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 40px -16px rgba(0, 0, 0, 0.12);
+    }
+
+
+    .hero {
+      background: linear-gradient(125deg, #1D4A2A 0%, #327A41 100%);
+      color: white;
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    .hero::before {
+      content: "🌾🧪🌽";
+      font-size: 10rem;
+      opacity: 0.12;
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1rem;
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFF8E7, #E6FFD9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      max-width: 70%;
+    }
+
+    .hero p strong {
+      font-weight: 700;
+      color: #FFE5A3;
+    }
+    .npk-badge {
+      margin-top: 2rem;
+      display: inline-flex;
+      gap: 1.5rem;
+      font-weight: 700;
+      font-size: 1.7rem;
+      background: rgba(255, 248, 205, 0.2);
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(8px);
+    }
+
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 0.5rem 0 1rem 0;
+      justify-content: center;
+    }
+    .pill {
+      background: #ECF1E3;
+      padding: 0.6rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #1C5A2B;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill:hover {
+      background: #CBE0C2;
+      transform: translateY(-3px);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+      border-left: 7px solid #468B3A;
+      padding-left: 1.2rem;
+      color: #1B4028;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 1.4rem 0 1rem 0;
+      color: #2E6E3B;
+    }
+    h4 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      margin-bottom: 0.6rem;
+      color: #347D42;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .nutrient-card, .ingrasamant-card {
+      background: #FEFCF5;
+      border-radius: 1.6rem;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid #E2DDCD;
+      transition: all 0.2s;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+    }
+    .nutrient-card:hover {
+      background: #FDF9EA;
+      transform: scale(1.01);
+    }
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      background: #EAF0E0;
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .badge-fertil {
+      display: inline-block;
+      background: #2F6B3A;
+      color: white;
+      border-radius: 32px;
+      padding: 0.2rem 1.2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .stat-bubble {
+      background: #ECF3E3;
+      border-radius: 2rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .big-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #2C6E3A;
+    }
+
+
+    .fertil-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .fertil-category {
+      flex: 1;
+      background: #FBF9EF;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      border-left: 6px solid #6B9E4A;
+    }
+    .fertil-category h4 i {
+      margin-right: 8px;
+    }
+    .fertil-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .fertil-list li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .fertil-list li:before {
+      content: "🌱";
+      position: absolute;
+      left: -6px;
+      top: 0;
+      font-size: 0.8rem;
+    }
+    .reaction-card {
+      background: #EFF4E5;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+    .pillar-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      margin-top: 1.2rem;
+    }
+    .quiz-option {
+      background: #F4F7EE;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      border: 1px solid #ddd3bc;
+      transition: 0.1s;
+      display: inline-block;
+    }
+    .quiz-option:hover {
+      transform: scale(0.97);
+      background: #E0E9D2;
+    }
+    .btn-sm {
+      background: #2A7640;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+    .btn-sm:hover { background: #215F33; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #DDD6C2;
+      color: #556B44;
+    }
+    @media (max-width: 750px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { max-width: 100%; }
+      .container { padding: 1rem; }
+      .section-card { padding: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Chimia în Agricultură</h1>
+    <p>De la sol la recoltă — <strong>Elementele</strong> transformă chimia agricultura modernă</p>
+    <div class="npk-badge">
+      <span>🌱 N</span> <span>⚛️ P</span> <span>🍂 K</span> <span>🪨 Ca</span> <span>🌿 Mg</span>
+    </div>
+  </div>
+
+  <!-- Quick navigation pills -->
+  <div class="nav-pills">
+    <a href="#intro" class="pill"><i class="fas fa-leaf"></i> Introducere</a>
+    <a href="#nutrienti" class="pill"><i class="fas fa-flask"></i> Nutrienți</a>
+    <a href="#fertil" class="pill"><i class="fas fa-tractor"></i> Îngrășăminte & Procese</a>
+    <a href="#ph" class="pill"><i class="fas fa-chart-line"></i> pH-ul solului</a>
+    <a href="#haber" class="pill"><i class="fas fa-industry"></i> Haber-Bosch</a>
+    <a href="#quiz" class="pill"><i class="fas fa-brain"></i> Quiz</a>
+  </div>
+
+  <!-- Introducere + statistici -->
+  <div id="intro" class="section-card">
+    <h2><i class="fas fa-seedling"></i> Agrochimia esenței</h2>
+    <p style="font-size:1.05rem;">🌾 Agrochimia studiază compoziția solului, nutriția plantelor și folosirea rațională a îngrășămintelor. Populația mondială crește, iar chimia ne ajută să producem mai multă hrană pe aceeași suprafață, protejând mediul.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.2rem;">
+      <div class="stat-bubble"><span class="big-number">50%</span><br>producție alimentară<br>dependentă de îngrășăminte</div>
+      <div class="stat-bubble"><span class="big-number">78%</span><br>azot în atmosferă<br>esențial plantelor</div>
+      <div class="stat-bubble"><span class="big-number">6.5</span><br>pH optim pentru<br>majoritatea culturilor</div>
+    </div>
+  </div>
+
+  <!-- Nutrienți esențiali -->
+  <div id="nutrienti" class="section-card">
+    <h2><i class="fas fa-tablets"></i> Nutrienții Esențiali</h2>
+    <p>Plantele au nevoie de 17 elemente chimice. Cei mai importanți sunt <strong>NPK</strong> + secundari.</p>
+    <div class="grid-2">
+      <div class="nutrient-card"><span class="badge-fertil">Azot (N)</span><p><strong>Rol:</strong> sinteză clorofilă, proteine. Deficit: frunze galbene.</p><span class="formula">NH₄NO₃</span></div>
+      <div class="nutrient-card"><span class="badge-fertil">Fosfor (P)</span><p><strong>Rol:</strong> energie (ATP), rădăcini viguroase. Deficit: nuanțe purpurii.</p><span class="formula">Ca₃(PO₄)₂</span></div>
+      <div class="nutrient-card"><span class="badge-fertil">Potasiu (K)</span><p><strong>Rol:</strong> reglare stomate, rezistență la secetă. Deficit: margini arse.</p><span class="formula">KCl</span></div>
+      <div class="nutrient-card"><span class="badge-fertil">Ca, Mg, S</span><p>Calciu (pereți celulari), Magneziu (centrul clorofilei), Sulf (aminoacizi).</p></div>
+    </div>
+  </div>
+
+  <!-- SECȚIUNEA REFĂCUTĂ: ÎNGRĂȘĂMINTE CHIMICE ȘI PROCESE CHEIE -->
+  <div id="fertil" class="section-card">
+    <h2><i class="fas fa-tachometer-alt"></i> Îngrășăminte chimice & procese-cheie</h2>
+    <p>Îngrășămintele furnizează elemente nutritive esențiale. Clasificare clară: anorganice vs. organice și procesele chimice care stau la baza producției moderne.</p>
+
+    <!-- categorii îngrășăminte -->
+    <div class="fertil-showcase">
+      <div class="fertil-category">
+        <h4><i class="fas fa-flask"></i> Îngrășăminte anorganice (minerale)</h4>
+        <ul class="fertil-list">
+          <li><strong>Azotat de amoniu</strong> (NH₄NO₃) — 34% N, acțiune rapidă</li>
+          <li><strong>Superfosfat</strong> Ca(H₂PO₄)₂ — sursă principală de fosfor</li>
+          <li><strong>Clorură de potasiu</strong> (KCl) — 60% K</li>
+          <li><strong>Îngrășăminte complexe NPK</strong> — rapoarte 15-15-15 etc.</li>
+          <li><strong>Azotat de calciu</strong> Ca(NO₃)₂ — azot + calciu</li>
+        </ul>
+      </div>
+      <div class="fertil-category">
+        <h4><i class="fas fa-leaf"></i> Îngrășăminte organice (naturale)</h4>
+        <ul class="fertil-list">
+          <li><strong>Gunoi de grajd</strong> — eliberare lentă, humus</li>
+          <li><strong>Compost</strong> — materie organică descompusă</li>
+          <li><strong>Făină de oase</strong> — sursă naturală de fosfor și calciu</li>
+          <li><strong>Cenușă de lemn</strong> — bogată în potasiu (K₂CO₃)</li>
+          <li><strong>Borhot de sfeclă</strong> — reziduu bogat în potasiu</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Procese chimice esențiale -->
+    <h3 style="margin-top: 0.8rem;"><i class="fas fa-chalkboard-user"></i> Procese chimice fundamentale</h3>
+    <div style="background: #F7FAEF; border-radius: 1.5rem; padding: 1rem 1.4rem; margin: 0.5rem 0;">
+      <div class="reaction-card">
+        <strong>🔁 Procesul Haber-Bosch</strong> (sinteză amoniac)<br>
+        \[ N_2 + 3H_2 \rightarrow 2NH_3 \]
+        <span style="font-size:0.85rem;">— bază pentru toate îngrășămintele azotoase.</span>
+      </div>
+      <div class="reaction-card">
+        <strong>🧪 Obținerea azotatului de amoniu</strong><br>
+        \[ NH_3 + HNO_3 \rightarrow NH_4NO_3 \]
+      </div>
+      <div class="reaction-card">
+        <strong>⚗️ Producerea superfosfatului</strong><br>
+        \[ Ca_3(PO_4)_2 + 2H_2SO_4 \rightarrow Ca(H_2PO_4)_2 + 2CaSO_4 \]
+      </div>
+      <div class="reaction-card">
+        <strong>🌾 Neutralizarea acidității solului (var agricol)</strong><br>
+        \[ CaCO_3 + 2H^+ \rightarrow Ca^{2+} + H_2O + CO_2 \]
+      </div>
+    </div>
+
+    <!-- Date globale -->
+    <div class="pillar-stats">
+      <div class="stat-bubble" style="flex:1;">🌍 <strong>~200 milioane tone</strong><br>îngrășăminte azotoase anual</div>
+      <div class="stat-bubble" style="flex:1;">📈 <strong>40-60%</strong><br>din producția agricolă globală datorată îngrășămintelor</div>
+      <div class="stat-bubble" style="flex:1;">🏭 <strong>2%</strong><br>din energia globală folosită în procesul Haber-Bosch</div>
+    </div>
+    <p style="margin-top: 1rem; font-style:italic;"><i class="fas fa-info-circle"></i> Fără îngrășăminte chimice, solurile ar fi rapid epuizate, iar recoltele insuficiente. Combinația dintre sursele organice și anorganice asigură un sistem sustenabil.</p>
+  </div>
+
+  <!-- pH-ul solului interactiv -->
+  <div id="ph" class="section-card">
+    <h2><i class="fas fa-chart-line"></i> pH-ul Solului și impactul asupra nutrienților</h2>
+    <p>pH-ul influențează direct disponibilitatea îngrășămintelor. Interval optim: 6.0–7.0.</p>
+    <div style="background:#EFF2E6; border-radius: 1.5rem; padding: 1rem; margin: 1rem 0;">
+      <label><strong>Simulator pH</strong> </label>
+      <input type="range" id="phSlider" min="0" max="14" step="0.1" value="6.5" style="width:100%; margin: 0.8rem 0;">
+      <div id="phMessage" style="padding: 0.6rem; background: #FEF5DF; border-radius: 1rem;"></div>
+    </div>
+    <div class="grid-2" style="gap:1rem;">
+      <div><strong>🔴 Sol acid (pH &lt;6)</strong> → Al toxic, fosfor blocat. Corecție: var (CaCO₃).</div>
+      <div><strong>🟢 Neutru (6-7.5)</strong> → disponibilitate maximă NPK.</div>
+      <div><strong>🟡 Alcalin (pH >7.5)</strong> → Fe, Zn inaccesibile. Corecție: sulf.</div>
+    </div>
+  </div>
+
+  <!-- Haber-Bosch extins -->
+  <div id="haber" class="section-card">
+    <h2><i class="fas fa-microscope"></i> Procesul Haber-Bosch – coloana vertebrelor</h2>
+    <p>Descoperit în 1909 de Fritz Haber și Carl Bosch, procesul transformă azotul inert din aer în amoniac (NH₃).</p>
+    <div style="background:#EAF2E1; border-radius: 1.2rem; padding: 1rem; text-align:center; font-size:1.3rem; margin: 1rem 0;">\[ N_2 + 3H_2 \xrightarrow[Fe]{450^\circ C, 200\ atm} 2NH_3 \]</div>
+    <div class="grid-2">
+      <div><i class="fas fa-temperature-high"></i> <strong>Condiții extreme:</strong> 450°C, 200 atm, catalizator Fe, consum energetic ~2% global.</div>
+      <div><i class="fas fa-chart-simple"></i> <strong>Impact:</strong> 2 miliarde de oameni depind direct; 50% din azotul corpului uman e sintetic; >150 Mt/an amoniac.</div>
+    </div>
+    <p class="formula" style="margin-top: 0.8rem;">🌾 Fără Haber-Bosch, populația globală ar fi cu cel puțin 3 miliarde mai mică — esențial pentru securitatea alimentară.</p>
+  </div>
+
+  <!-- Quiz interactiv -->
+  <div id="quiz" class="section-card">
+    <h2><i class="fas fa-brain"></i> Quiz — verifică ce ai reținut</h2>
+    <div id="quiz-container"></div>
+    <div id="quiz-feedback" style="margin-top: 1rem;"></div>
+    <button id="resetQuizBtn" class="btn-sm"><i class="fas fa-sync-alt"></i> Resetează quiz</button>
+  </div>
+
+  <footer>
+    <p>🌿 Proiect Chimie — Chimia în Agricultură · 2026</p>
+    <p>Realizat de <strong>Anghel Cristian</strong> și <strong>Zoltoreanu Adrian-Nicolas</strong></p>
+    <p>Informații verificate din surse agronomice și chimice. Concepte fundamentale: fertilizare rațională, procese industriale, agrochimie durabilă.</p>
+  </footer>
+</div>
+
+<script>
+  // QUIZ DATA (relevant pentru îngrășăminte și procese)
+  const quizData = [
+    { question: "Care este formula chimică a azotatului de amoniu?", options: ["NaCl", "NH₄NO₃", "KCl", "CaCO₃"], correct: 1 },
+    { question: "Ce proces este folosit pentru a produce amoniac industrial din N₂?", options: ["Electroliza", "Haber-Bosch", "Fotosinteza", "Fermentația"], correct: 1 },
+    { question: "Îngrășămintele NPK conțin:", options: ["Na, P, K", "Azot, Fosfor, Potasiu", "Nichel, Plumb, Kaliu", "Azot, Fier, Calciu"], correct: 1 },
+    { question: "Care este efectul unui sol prea acid asupra nutrienților?", options: ["Blocarea fosforului", "Creșterea potasiului", "Eliberare azot", "pH neutru"], correct: 0 },
+    { question: "Ce substanță se folosește pentru corectarea acidității solului?", options: ["CaCO₃ (var)", "NaCl", "Sulf elemental doar", "KCl"], correct: 0 }
+  ];
+  let userAnswers = new Array(quizData.length).fill(null);
+  let quizSubmitted = false;
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    if (!container) return;
+    container.innerHTML = '';
+    quizData.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.style.marginBottom = '1rem';
+      qDiv.style.borderBottom = '1px solid #e2dbc8';
+      qDiv.style.paddingBottom = '0.6rem';
+      const qTitle = document.createElement('p');
+      qTitle.style.fontWeight = 'bold';
+      qTitle.innerText = item.question;
+      qDiv.appendChild(qTitle);
+      const optsDiv = document.createElement('div');
+      optsDiv.style.display = 'flex';
+      optsDiv.style.flexWrap = 'wrap';
+      optsDiv.style.gap = '0.6rem';
+      item.options.forEach((opt, optIdx) => {
+        const optEl = document.createElement('div');
+        optEl.className = 'quiz-option';
+        optEl.innerText = opt;
+        if (userAnswers[idx] === optIdx) {
+          if (quizSubmitted && optIdx !== item.correct) optEl.style.background = "#FFD9D0";
+          else if (quizSubmitted && optIdx === item.correct) optEl.style.background = "#C5E0B4";
+          else if (!quizSubmitted) optEl.style.background = "#D9E7CE";
+        }
+        if (quizSubmitted && optIdx === item.correct && userAnswers[idx] !== optIdx) optEl.style.background = "#C5E0B4";
+        optEl.addEventListener('click', () => { if (!quizSubmitted) { userAnswers[idx] = optIdx; renderQuiz(); } });
+        optsDiv.appendChild(optEl);
+      });
+      qDiv.appendChild(optsDiv);
+      container.appendChild(qDiv);
+    });
+    const existBtn = document.getElementById('submitQuizBtn');
+    if (!quizSubmitted && !existBtn) {
+      const btn = document.createElement('button');
+      btn.id = 'submitQuizBtn';
+      btn.innerText = 'Verifică răspunsurile';
+      btn.className = 'btn-sm';
+      btn.style.marginTop = '0.6rem';
+      btn.addEventListener('click', submitQuiz);
+      container.appendChild(btn);
+    } else if (quizSubmitted && existBtn) existBtn.remove();
+    updateFeedback();
+  }
+
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    if (userAnswers.includes(null)) {
+      document.getElementById('quiz-feedback').innerHTML = '<span style="color:#b64926;">Răspunde la toate întrebările înainte de a verifica.</span>';
+      return;
+    }
+    quizSubmitted = true;
+    let score = 0;
+    for (let i=0; i<quizData.length; i++) if (userAnswers[i] === quizData[i].correct) score++;
+    document.getElementById('quiz-feedback').innerHTML = `<div style="background: #E2ECDA; padding: 0.6rem; border-radius: 1rem;">✅ Scor: ${score} din ${quizData.length} corecte. ${score === quizData.length ? 'Excelent! Stăpânești chimia îngrășămintelor!' : 'Mai reciteste secțiunea despre îngrășăminte și procese.'}</div>`;
+    renderQuiz();
+  }
+  function updateFeedback() { if (!quizSubmitted) document.getElementById('quiz-feedback').innerHTML = ''; }
+  function resetQuizGlobal() { userAnswers.fill(null); quizSubmitted = false; renderQuiz(); }
+  document.getElementById('resetQuizBtn').addEventListener('click', resetQuizGlobal);
+  renderQuiz();
+
+  // pH SIMULATOR
+  const slider = document.getElementById('phSlider');
+  const msgDiv = document.getElementById('phMessage');
+  function updatePh(value) {
+    let ph = parseFloat(value).toFixed(1);
+    if (ph < 6) msgDiv.innerHTML = `⚠️ pH ${ph} (acid) → Aluminiu toxic, fosfor indisponibil. Corecție: var agricol (CaCO₃).`;
+    else if (ph >= 6 && ph <= 7.5) msgDiv.innerHTML = `✅ pH ${ph} (optim) → Disponibilitate maximă a îngrășămintelor. Recolte sănătoase!`;
+    else msgDiv.innerHTML = `⚠️ pH ${ph} (alcalin) → Fier, zinc blocate. Corecție: sulf sau materie organică acidifiantă.`;
+  }
+  slider.addEventListener('input', (e) => updatePh(e.target.value));
+  updatePh(6.5);
+</script>
+</body>
+</html>
